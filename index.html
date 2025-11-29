@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Portfolio — Jan & Jelan</title>
+  <meta name="description" content="Personal Portfolio Website — Team of two." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;      
+      --primary-dark: #4338ca;
+      --secondary: #ec4899;     
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --bg-color: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --radius: 16px;
+      --max-width: 1000px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      color: var(--text-main);
+      background-color: var(--bg-color);
+      
+      background-image: 
+        radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, hsla(253,16%,7%,0) 50%), 
+        radial-gradient(at 50% 0%, hsla(225,39%,30%,0) 0, hsla(225,39%,30%,0) 50%), 
+        radial-gradient(at 100% 0%, hsla(339,49%,30%,0) 0, hsla(339,49%,30%,0) 50%);
+      background-size: cover;
+      min-height: 100vh;
+      position: relative;
+    }
+    
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, rgba(255,255,255,0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -10%;
+      right: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(255,255,255,0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+
+    header {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      margin-bottom: 60px;
+    }
+
+    .nav-wrapper {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 12px 24px;
+      border-radius: 100px; 
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .brand-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    nav ul {
+      list-style: none;
+      display: none; 
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media(min-width: 768px) {
+      nav ul { display: flex; }
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    .cta-btn {
+      background: var(--text-main);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    .cta-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+
+    .hero {
+      text-align: center;
+      padding: 60px 0 100px;
+    }
+
+    .hero h2 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      margin: 0 0 20px 0;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .hero-tags {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tag {
+      background: white;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+   
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title i { color: var(--primary); }
+
+    section { margin-bottom: 100px; }
+
+   
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.6);
+      text-align: center;
+      transition: var(--transition);
+      cursor: default;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .skill-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .skill-name {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    .skill-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media(min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .person-card {
+      background: white;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,0.03);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .person-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .person-info h3 { margin: 0 0 6px 0; font-size: 18px; }
+    .person-info p { margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+    .role-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #e0e7ff;
+      color: var(--primary);
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    
+    .contact-wrapper {
+      background: var(--text-main);
+      color: white;
+      padding: 40px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    @media(min-width: 768px) {
+      .contact-wrapper { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+
+  
+    .contact-wrapper::before {
+      content:''; position: absolute; top: -50px; right: -50px;
+      width: 200px; height: 200px; background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .contact-info h3 { margin: 0 0 10px 0; font-size: 24px; }
+    .contact-info p { color: #94a3b8; margin: 0; }
+    
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .social-btn:hover {
+      background: white;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header class="container">
+  <div class="nav-wrapper">
+    <a href="#" class="brand">
+      <div class="logo-icon">TP</div>
+      <div class="brand-text">
+        <h1>Team Portfolio</h1>
+        <span>Final Project</span>
+      </div>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="cta-btn">Let's Talk</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="home" class="hero">
+    <h2>
+      <span class="gradient-text">Jan Erick</span> & 
+      <span class="gradient-text">Jelan</span>
+    </h2>
+    <p class="hero-desc">
+      We are design-minded developers who believe in clean code, responsive interfaces, and user-focused experiences.
+    </p>
+    
+    <div class="hero-tags">
+      <div class="tag">Member A: Jan Erick Marra</div>
+      <div class="tag">Member B: Jelan Belwa</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-title">
+      <i class="ri-code-s-slash-line"></i> Technical Skills
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="ri-html5-line skill-icon" style="color:#E34F26"></i>
+        <div class="skill-name">HTML5</div>
+        <div class="skill-desc">Semantic Structure</div>
+      </div>
+
+      <div class="skill-card">
+        <i class="ri-css3-line skill-icon" style="color:#1572B6"></i>
+        <div class="skill-name">CSS3</div>
+        <div class="skill-desc">Flexbox & Grid</div>
+      </div>
+
+      <div class="skill-card">
+        <i class="ri-javascript-line skill-icon" style="color:#F7DF1E"></i>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-desc">ES6 & DOM</div>
+      </div>
+
+      <div class="skill-card">
+        <i class="ri-bootstrap-line skill-icon" style="color:#7952B3"></i>
+        <div class="skill-name">Bootstrap</div>
+        <div class="skill-desc">Responsive UI</div>
+      </div>
+
+      <div class="skill-card">
+        <i class="ri-git-merge-line skill-icon" style="color:#F05032"></i>
+        <div class="skill-name">Git</div>
+        <div class="skill-desc">Version Control</div>
+      </div>
+
+      <div class="skill-card">
+        <i class="ri-tailwind-css-line skill-icon" style="color:#38B2AC"></i>
+        <div class="skill-name">Tailwind</div>
+        <div class="skill-desc">Utility-first</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <i class="ri-team-line"></i> The Team
+    </div>
+    
+    <div class="about-grid">
+      <div class="person-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/8608/8608769.png" alt="Jan" class="avatar" />
+        <div class="person-info">
+          <span class="role-badge">Front End</span>
+          <h3>Jan Erick Marra</h3>
+          <p>Passionate about UI/UX and creating responsive, pixel-perfect layouts that look great on any device.</p>
+        </div>
+      </div>
+  
+      <div class="person-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/8608/8608769.png" alt="Jelan" class="avatar" />
+        <div class="person-info">
+          <span class="role-badge">Designer / Dev</span>
+          <h3>Jelan Belwa</h3>
+          <p>Focused on the intersection of design and logic. I love building components that are easy to use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Ready to collaborate?</h3>
+        <p>Drop us an email or find us on social media.</p>
+        <div style="margin-top:12px; font-weight:600; color:white;">
+          <i class="ri-mail-send-line" style="vertical-align:middle; margin-right:6px"></i> 
+          belwajel@gmail.com
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://github.com/marrajanerick-alt" target="_blank" class="social-btn">
+          <i class="ri-github-fill"></i> GitHub
+        </a>
+        <a href="https://facebook.com/Frostycakes322" target="_blank" class="social-btn">
+          <i class="ri-facebook-circle-fill"></i> Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+</body>
+</html>
